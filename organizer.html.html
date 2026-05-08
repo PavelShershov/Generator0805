@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>viaVUCA · Турнирные ссылки</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(83, 144, 122, 0.18), transparent 38%),
+                linear-gradient(145deg, #d4ece7 0%, #c2ded6 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1e2b3c;
+            padding: 0.8rem 1rem;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(80, 120, 105, 0.16);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(105vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.45;
+            }
+
+            80% {
+                opacity: 0.45;
+            }
+
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 10;
+            width: min(1180px, 100%);
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .top-bar-left,
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(6px);
+            border: 1px solid #cbdbe2;
+            border-radius: 999px;
+            color: #1a3b4f;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.65rem 1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 18px -16px rgba(18, 40, 60, 0.5);
+        }
+
+        .back-button:hover {
+            background: #ffffff;
+            border-color: #9fb7c8;
+            transform: translateX(-2px);
+            box-shadow: 0 12px 22px -16px rgba(18, 40, 60, 0.65);
+        }
+
+        .back-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .organizer-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            color: #2c7a47;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid #d8e4ee;
+            border-radius: 999px;
+            padding: 0.55rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .main-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 2.4rem;
+            box-shadow: 0 24px 55px -22px rgba(18, 40, 60, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            padding: 2rem;
+            animation: fadeUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.05) forwards;
+            opacity: 0;
+            transform: translateY(18px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-card::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -86px;
+            top: -96px;
+            border-radius: 50%;
+            background: rgba(44, 122, 71, 0.08);
+            pointer-events: none;
+        }
+
+        .main-card::after {
+            content: "";
+            position: absolute;
+            width: 155px;
+            height: 155px;
+            left: -70px;
+            bottom: -70px;
+            border-radius: 50%;
+            background: rgba(44, 95, 138, 0.07);
+            pointer-events: none;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-head {
+            display: grid;
+            grid-template-columns: minmax(240px, 0.85fr) minmax(300px, 1.15fr);
+            gap: 1.4rem;
+            align-items: end;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #dfe9f1;
+            margin-bottom: 1.25rem;
+        }
+
+        .head-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .logo {
+            width: 150px;
+            max-width: 78%;
+            height: auto;
+            display: block;
+        }
+
+        .lead-text {
+            color: #5a6e7c;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            font-weight: 600;
+            max-width: 520px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4.2vw, 3.45rem);
+            line-height: 1.02;
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            background: linear-gradient(135deg, #172637, #2a4a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: right;
+            margin-bottom: 0.8rem;
+        }
+
+        .mode-control {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-label {
+            color: #607584;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        .select-wrap {
+            position: relative;
+            min-width: 235px;
+        }
+
+        .mode-select {
+            width: 100%;
+            background:
+                rgba(255, 255, 255, 0.9)
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234b6a8b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 0.9rem center;
+            background-size: 1rem;
+            padding: 0.72rem 2.35rem 0.72rem 1rem;
+            border-radius: 999px;
+            border: 1px solid #d9e5ee;
+            border-left: 4px solid #e67e22;
+            appearance: none;
+            -webkit-appearance: none;
+            color: #1a3b4f;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 900;
+            outline: none;
+            box-shadow: 0 8px 20px -18px rgba(18, 40, 60, 0.45);
+            transition: all 0.2s ease;
+        }
+
+        .mode-select:hover,
+        .mode-select:focus {
+            background-color: #ffffff;
+            border-color: #9fb7c8;
+            border-left-color: #e67e22;
+            box-shadow: 0 0 0 3px rgba(44, 95, 138, 0.16);
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .summary-card {
+            background: linear-gradient(155deg, rgba(238, 246, 252, 0.96), rgba(255, 255, 255, 0.9));
+            border: 1px solid #d9e5ee;
+            border-radius: 1.35rem;
+            padding: 1rem;
+            box-shadow:
+                0 12px 24px -22px rgba(18, 40, 60, 0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        }
+
+        .summary-value {
+            color: #1a3b4f;
+            font-size: 1.45rem;
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 0.35rem;
+        }
+
+        .summary-title {
+            color: #607584;
+            font-size: 0.78rem;
+            line-height: 1.35;
+            font-weight: 800;
+        }
+
+        .links-area {
+            background: rgba(244, 249, 255, 0.58);
+            border: 1px solid #dfe9f1;
+            border-radius: 1.7rem;
+            padding: 1rem;
+            min-height: 320px;
+        }
+
+        .links-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.9rem;
+            padding: 0.1rem 0.2rem;
+        }
+
+        .links-title {
+            color: #1a3b4f;
+            font-size: 1.18rem;
+            line-height: 1.1;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .links-subtitle {
+            color: #607584;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-top: 0.28rem;
+        }
+
+        .refresh-btn {
+            flex: 0 0 auto;
+            border: none;
+            border-radius: 999px;
+            background: #2c5f8a;
+            color: white;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 900;
+            cursor: pointer;
+            padding: 0.67rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            box-shadow: 0 12px 22px -16px rgba(44, 95, 138, 0.85);
+            transition: all 0.2s ease;
+        }
+
+        .refresh-btn:hover:not(:disabled) {
+            background: #1e4663;
+            transform: translateY(-1px);
+        }
+
+        .refresh-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .link-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #d9e5ee;
+            border-radius: 1.45rem;
+            padding: 1rem;
+            box-shadow: 0 12px 24px -22px rgba(18, 40, 60, 0.52);
+            transition: all 0.2s ease;
+        }
+
+        .link-card:hover {
+            background: #ffffff;
+            border-color: #9fb7c8;
+            transform: translateY(-1px);
+            box-shadow: 0 18px 30px -24px rgba(18, 40, 60, 0.68);
+        }
+
+        .link-card-main {
+            display: grid;
+            grid-template-columns: minmax(170px, 0.82fr) minmax(250px, 1.18fr) minmax(130px, 0.42fr);
+            gap: 0.9rem;
+            align-items: center;
+        }
+
+        .organizer-name {
+            color: #1a3b4f;
+            font-size: 0.98rem;
+            font-weight: 900;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .created-by-label,
+        .created-date-label,
+        .link-label {
+            color: #8ba0b5;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 0.28rem;
+        }
+
+        .created-date {
+            color: #496273;
+            font-size: 0.9rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .link-copy-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .short-link {
+            flex: 1 1 auto;
+            min-width: 0;
+            background: rgba(244, 249, 255, 0.96);
+            border: 1px solid #d9e5ee;
+            border-left: 4px solid #e67e22;
+            border-radius: 999px;
+            padding: 0.6rem 0.85rem;
+            color: #1e4663;
+            font-size: 0.86rem;
+            font-weight: 850;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .copy-btn,
+        .details-btn {
+            flex: 0 0 auto;
+            border: none;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background: #2c7a47;
+            color: #ffffff;
+            padding: 0.62rem 0.85rem;
+            box-shadow: 0 12px 22px -16px rgba(44, 122, 71, 0.95);
+        }
+
+        .copy-btn:hover {
+            background: #226239;
+            transform: scale(0.98);
+        }
+
+        .details-btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid #d9e5ee;
+            color: #1e4663;
+            padding: 0.64rem 0.85rem;
+        }
+
+        .details-btn:hover {
+            background: #f4f9ff;
+            border-color: #9fb7c8;
+        }
+
+        .details-arrow {
+            display: inline-block;
+            transition: transform 0.18s ease;
+        }
+
+        .link-card.open .details-arrow {
+            transform: rotate(180deg);
+        }
+
+        .details-panel {
+            display: none;
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid #e0eaf4;
+        }
+
+        .link-card.open .details-panel {
+            display: block;
+            animation: detailsIn 0.18s ease forwards;
+        }
+
+        @keyframes detailsIn {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .detail-item {
+            background: linear-gradient(155deg, rgba(238, 246, 252, 0.96), rgba(255, 255, 255, 0.9));
+            border: 1px solid #d9e5ee;
+            border-radius: 1.1rem;
+            padding: 0.8rem;
+        }
+
+        .detail-title {
+            color: #8ba0b5;
+            font-size: 0.68rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            color: #1a3b4f;
+            font-size: 0.86rem;
+            line-height: 1.35;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px dashed #cbdbe2;
+            border-radius: 1.45rem;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 2rem 1rem;
+        }
+
+        .empty-icon {
+            width: 58px;
+            height: 58px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1.25rem;
+            background: rgba(44, 122, 71, 0.12);
+            color: #2c7a47;
+            font-size: 1.7rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .empty-title {
+            color: #1a3b4f;
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin-bottom: 0.35rem;
+        }
+
+        .empty-text {
+            max-width: 470px;
+            color: #607584;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 1.2rem;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 2000;
+            background: rgba(30, 43, 60, 0.94);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 0.75rem 1.15rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            box-shadow: 0 18px 34px -20px rgba(18, 40, 60, 0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .footer-note {
+            color: #718493;
+            text-align: center;
+            font-size: 0.74rem;
+            margin-top: 0.85rem;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        @media (max-width: 980px) {
+            .page-head {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                align-items: start;
+            }
+
+            h1 {
+                text-align: right;
+                margin-bottom: 0.7rem;
+            }
+
+            .mode-control {
+                justify-content: flex-end;
+            }
+
+            .summary-row {
+                grid-template-columns: 1fr;
+            }
+
+            .link-card-main {
+                grid-template-columns: 1fr;
+                align-items: stretch;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .created-date {
+                white-space: normal;
+            }
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 0.65rem;
+            }
+
+            .top-bar {
+                align-items: flex-start;
+                gap: 0.55rem;
+            }
+
+            .top-bar-left,
+            .top-bar-right {
+                gap: 0.45rem;
+            }
+
+            .back-button {
+                padding: 0.62rem 0.78rem;
+            }
+
+            .back-button span {
+                display: none;
+            }
+
+            .organizer-pill {
+                font-size: 0.76rem;
+                padding: 0.52rem 0.7rem;
+            }
+
+            .main-card {
+                padding: 1.35rem 1rem;
+                border-radius: 1.8rem;
+            }
+
+            .logo {
+                width: 132px;
+            }
+
+            h1 {
+                font-size: clamp(1.85rem, 11vw, 2.45rem);
+            }
+
+            .mode-control {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .mode-label {
+                text-align: right;
+            }
+
+            .select-wrap {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .links-area {
+                padding: 0.75rem;
+                border-radius: 1.35rem;
+            }
+
+            .links-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .refresh-btn {
+                width: 100%;
+            }
+
+            .link-copy-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .short-link {
+                border-radius: 1rem;
+            }
+
+            .copy-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script src="js/cloud.js"></script>
+</head>
+
+<body>
+<script>
+    (function createParticles() {
+        const count = 42;
+
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+
+            const size = Math.random() * 7 + 2;
+
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = Math.random() * 10 + 7 + 's';
+            p.style.animationDelay = Math.random() * -25 + 's';
+            p.style.opacity = Math.random() * 0.3 + 0.08;
+
+            document.body.appendChild(p);
+        }
+    })();
+</script>
+
+<main class="page-shell">
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <button class="back-button" id="backButton" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Назад</span>
+            </button>
+        </div>
+
+        <div class="top-bar-right">
+            <div class="organizer-pill">📋 Турнирные ссылки</div>
+        </div>
+    </div>
+
+    <section class="main-card">
+        <div class="card-content">
+            <header class="page-head">
+                <div class="head-left">
+                    <img src="logo/logo.svg" alt="viaVUCA" class="logo">
+
+                    <p class="lead-text">
+                        Здесь будут собраны ссылки на созданные турниры. Позже эта страница
+                        будет подтягивать данные из Google Таблицы: ссылку, дату создания,
+                        организатора и параметры выбранного теста.
+                    </p>
+                </div>
+
+                <div class="head-right">
+                    <h1>Турнирные ссылки</h1>
+
+                    <div class="mode-control">
+                        <span class="mode-label">Режим просмотра</span>
+
+                        <div class="select-wrap">
+                            <select class="mode-select" id="modeSelect" aria-label="Режим просмотра ссылок">
+                                <option value="mine">Мои ссылки</option>
+                                <option value="all">Все ссылки</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="summary-row" aria-label="Сводка по ссылкам">
+                <div class="summary-card">
+                    <div class="summary-value" id="shownCount">0</div>
+                    <div class="summary-title">Показано в текущем режиме</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-value" id="totalCount">0</div>
+                    <div class="summary-title">Всего ссылок в таблице</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-value" id="myCount">0</div>
+                    <div class="summary-title">Создано этим организатором</div>
+                </div>
+            </section>
+
+            <section class="links-area">
+                <div class="links-toolbar">
+                    <div>
+                        <div class="links-title" id="linksTitle">Мои ссылки</div>
+                        <div class="links-subtitle" id="linksSubtitle">
+                            Отображаются ссылки, созданные текущим организатором.
+                        </div>
+                    </div>
+
+                    <button class="refresh-btn" id="refreshBtn" type="button">↻ Обновить</button>
+                </div>
+
+                <div class="links-list" id="linksList"></div>
+            </section>
+        </div>
+    </section>
+
+    <footer class="footer-note">
+        © 2026 viaVUCA® · Организатор турниров
+    </footer>
+</main>
+
+<div class="toast" id="toast">Ссылка скопирована</div>
+
+<script>
+    const USE_DEMO_DATA_UNTIL_CLOUD_INTEGRATION = true;
+
+    const demoTournamentLinks = [
+        {
+            id: 'test_alq_8f31',
+            organizerName: sessionStorage.getItem('organizerName') || 'Анна Сергеева',
+            organizerLogin: sessionStorage.getItem('organizerLogin') || 'anna@school.ru',
+            createdAt: '2026-05-08T10:30:00',
+            url: `${window.location.origin}${window.location.pathname.replace('organizer_links.html', '')}test_auth.html?testId=test_alq_8f31`,
+            games: ['Алькерк'],
+            tasksCount: 12,
+            settings: 'Захваты, лучший ход, оценка позиции'
+        },
+        {
+            id: 'test_mix_27d4',
+            organizerName: 'Иван Петров',
+            organizerLogin: 'ivan@school.ru',
+            createdAt: '2026-05-07T16:45:00',
+            url: `${window.location.origin}${window.location.pathname.replace('organizer_links.html', '')}test_auth.html?testId=test_mix_27d4`,
+            games: ['Алькерк', 'Фанорона', 'Реверси'],
+            tasksCount: 18,
+            settings: 'Сборный тест, случайный порядок задач'
+        },
+        {
+            id: 'test_rev_91ac',
+            organizerName: 'Мария Волкова',
+            organizerLogin: 'maria@school.ru',
+            createdAt: '2026-05-06T12:10:00',
+            url: `${window.location.origin}${window.location.pathname.replace('organizer_links.html', '')}test_auth.html?testId=test_rev_91ac`,
+            games: ['Реверси'],
+            tasksCount: 10,
+            settings: 'Поиск лучшего хода, оценка переворотов'
+        }
+    ];
+
+    let tournamentLinks = [];
+    let currentMode = 'mine';
+
+    const modeSelect = document.getElementById('modeSelect');
+    const linksList = document.getElementById('linksList');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const linksTitle = document.getElementById('linksTitle');
+    const linksSubtitle = document.getElementById('linksSubtitle');
+    const shownCount = document.getElementById('shownCount');
+    const totalCount = document.getElementById('totalCount');
+    const myCount = document.getElementById('myCount');
+    const toast = document.getElementById('toast');
+
+    function getCurrentOrganizer() {
+        return {
+            name: sessionStorage.getItem('organizerName') || '',
+            login: sessionStorage.getItem('organizerLogin') || ''
+        };
+    }
+
+    function normalizeText(value) {
+        return String(value || '').trim().toLowerCase();
+    }
+
+    function isMine(link) {
+        const organizer = getCurrentOrganizer();
+        const currentLogin = normalizeText(organizer.login);
+        const currentName = normalizeText(organizer.name);
+        const linkLogin = normalizeText(link.organizerLogin);
+        const linkName = normalizeText(link.organizerName);
+
+        if (currentLogin && linkLogin) return currentLogin === linkLogin;
+        if (currentName && linkName) return currentName === linkName;
+
+        return false;
+    }
+
+    function formatDate(value) {
+        if (!value) return 'Дата не указана';
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return value;
+        }
+
+        return date.toLocaleString('ru-RU', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function shortenUrl(url) {
+        const text = String(url || '');
+
+        if (text.length <= 42) return text;
+
+        return text.slice(0, 22) + '…' + text.slice(-16);
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 1800);
+    }
+
+    async function copyText(text) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.style.position = 'fixed';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.focus();
+                temp.select();
+                document.execCommand('copy');
+                temp.remove();
+            }
+
+            showToast('Ссылка скопирована');
+        } catch (error) {
+            console.error('Не удалось скопировать ссылку:', error);
+            showToast('Не удалось скопировать ссылку');
+        }
+    }
+
+    async function loadTournamentLinksFromCloud() {
+        /*
+            Позже сюда можно подключить реальную загрузку из Google Таблицы.
+            Например, в js/cloud.js можно добавить одну из функций:
+
+            window.loadOrganizerTournamentLinks()
+            window.loadTournamentLinks()
+
+            Ожидаемый формат массива:
+            [
+                {
+                    id: 'test_xxx',
+                    organizerName: 'Имя Фамилия',
+                    organizerLogin: 'login/email',
+                    createdAt: '2026-05-08T10:30:00',
+                    url: 'https://.../test_auth.html?testId=test_xxx',
+                    games: ['Алькерк', 'Реверси'],
+                    tasksCount: 12,
+                    settings: 'Описание настроек'
+                }
+            ]
+        */
+
+        if (typeof window.loadOrganizerTournamentLinks === 'function') {
+            return await window.loadOrganizerTournamentLinks();
+        }
+
+        if (typeof window.loadTournamentLinks === 'function') {
+            return await window.loadTournamentLinks();
+        }
+
+        return USE_DEMO_DATA_UNTIL_CLOUD_INTEGRATION ? demoTournamentLinks : [];
+    }
+
+    function updateSummary(visibleLinks) {
+        const mineCount = tournamentLinks.filter(isMine).length;
+
+        shownCount.textContent = visibleLinks.length;
+        totalCount.textContent = tournamentLinks.length;
+        myCount.textContent = mineCount;
+    }
+
+    function getVisibleLinks() {
+        if (currentMode === 'mine') {
+            return tournamentLinks.filter(isMine);
+        }
+
+        return [...tournamentLinks];
+    }
+
+    function renderEmptyState() {
+        const title = currentMode === 'mine'
+            ? 'У вас пока нет созданных ссылок'
+            : 'В таблице пока нет турнирных ссылок';
+
+        const text = currentMode === 'mine'
+            ? 'Когда этот организатор создаст турнирную ссылку, она появится здесь.'
+            : 'После подключения таблицы здесь будут отображаться все созданные турнирные ссылки.';
+
+        linksList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <div class="empty-title">${title}</div>
+                <div class="empty-text">${text}</div>
+            </div>
+        `;
+    }
+
+    function renderLinks() {
+        const visibleLinks = getVisibleLinks().sort((a, b) => {
+            const dateA = new Date(a.createdAt || 0).getTime();
+            const dateB = new Date(b.createdAt || 0).getTime();
+            return dateB - dateA;
+        });
+
+        linksTitle.textContent = currentMode === 'mine' ? 'Мои ссылки' : 'Все ссылки';
+        linksSubtitle.textContent = currentMode === 'mine'
+            ? 'Отображаются ссылки, созданные текущим организатором.'
+            : 'Отображаются все турнирные ссылки, которые есть в таблице.';
+
+        updateSummary(visibleLinks);
+
+        if (!visibleLinks.length) {
+            renderEmptyState();
+            return;
+        }
+
+        linksList.innerHTML = visibleLinks.map(link => {
+            const games = Array.isArray(link.games) ? link.games : [];
+            const gamesText = games.length ? games.join(', ') : 'Не указано';
+            const settingsText = link.settings || 'Параметры будут подтягиваться из таблицы позже';
+            const tasksText = link.tasksCount ? `${link.tasksCount} заданий` : 'Не указано';
+            const safeUrl = escapeHtml(link.url || '');
+
+            return `
+                <article class="link-card" data-link-id="${escapeHtml(link.id)}">
+                    <div class="link-card-main">
+                        <div>
+                            <div class="created-by-label">Организатор</div>
+                            <div class="organizer-name">${escapeHtml(link.organizerName || 'Организатор не указан')}</div>
+                        </div>
+
+                        <div>
+                            <div class="link-label">Турнирная ссылка</div>
+                            <div class="link-copy-row">
+                                <div class="short-link" title="${safeUrl}">${escapeHtml(shortenUrl(link.url))}</div>
+                                <button class="copy-btn" type="button" data-copy-url="${safeUrl}">📋 Копировать</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="created-date-label">Дата создания</div>
+                            <div class="created-date">${escapeHtml(formatDate(link.createdAt))}</div>
+                        </div>
+                    </div>
+
+                    <div class="details-panel">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-title">Выбранные игры</div>
+                                <div class="detail-value">${escapeHtml(gamesText)}</div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-title">Количество задач</div>
+                                <div class="detail-value">${escapeHtml(tasksText)}</div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-title">Настройки ссылки</div>
+                                <div class="detail-value">${escapeHtml(settingsText)}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 0.85rem;">
+                        <button class="details-btn" type="button">
+                            Параметры ссылки <span class="details-arrow">▼</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    async function refreshLinks() {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = 'Загрузка...';
+
+        try {
+            const links = await loadTournamentLinksFromCloud();
+            tournamentLinks = Array.isArray(links) ? links : [];
+            renderLinks();
+        } catch (error) {
+            console.error('Ошибка загрузки турнирных ссылок:', error);
+            tournamentLinks = [];
+            renderLinks();
+            showToast('Не удалось загрузить ссылки');
+        } finally {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = '↻ Обновить';
+        }
+    }
+
+    document.getElementById('backButton').addEventListener('click', () => {
+        window.location.href = 'organizer.html';
+    });
+
+    modeSelect.addEventListener('change', () => {
+        currentMode = modeSelect.value;
+        renderLinks();
+    });
+
+    refreshBtn.addEventListener('click', refreshLinks);
+
+    linksList.addEventListener('click', async (event) => {
+        const copyBtn = event.target.closest('.copy-btn');
+        const detailsBtn = event.target.closest('.details-btn');
+
+        if (copyBtn) {
+            await copyText(copyBtn.dataset.copyUrl || '');
+            return;
+        }
+
+        if (detailsBtn) {
+            const card = detailsBtn.closest('.link-card');
+            card.classList.toggle('open');
+        }
+    });
+
+    refreshLinks();
+</script>
+
+</body>
+</html>
